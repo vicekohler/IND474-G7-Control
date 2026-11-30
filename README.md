@@ -64,7 +64,7 @@ Joystick KY-023 ──────┼──► Waveshare RP2350-Plus ──► U
 
 Tornillos: **4 × M2,5×6** (joystick) y **2 × M3×10** cabeza allen o lenteja (cierre). Nada más.
 
-1. Tapa boca abajo: capuchones, botón MENU y perilla.
+1. Anillo del joystick en su ranura de la tapa (a presión, con una gota de pegamento instantáneo). Tapa boca abajo: capuchones, botón MENU y perilla.
 2. Joystick KY-023 a las 4 torres de la tapa con los M2,5×6.
 3. Separadores de 12,5 mm en H5–H8 de la PCB y la pantalla enchufada en J4.
 4. Cable del joystick: conectar en J3 y guardar lo que sobra en el grip derecho, pasándolo bajo las 2 abrazaderas.
