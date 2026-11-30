@@ -67,9 +67,10 @@ Tornillos: **4 × M2,5×6** (joystick) y **2 × M3×10** cabeza allen o lenteja 
 1. Tapa boca abajo: capuchones, botón MENU y perilla.
 2. Joystick KY-023 a las 4 torres de la tapa con los M2,5×6.
 3. Separadores de 12,5 mm en H5–H8 de la PCB y la pantalla enchufada en J4.
-4. PCB sobre la tapa: los 2 pasadores impresos entran en los agujeros de las esquinas.
-5. Base encima (los pasadores de los grips guían), presionar hasta el clic de los clips.
-6. 2 tornillos M3×10 desde abajo en las esquinas.
+4. Cable del joystick: conectar en J3 y guardar lo que sobra en el grip derecho, pasándolo bajo las 2 abrazaderas.
+5. PCB sobre la tapa: los 2 pasadores impresos entran en los agujeros de las esquinas.
+6. Base encima (los pasadores de los grips guían), presionar hasta el clic de los clips.
+7. 2 tornillos M3×10 desde abajo en las esquinas.
 
 ## Referencias
 
