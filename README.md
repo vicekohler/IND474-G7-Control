@@ -58,7 +58,18 @@ Joystick KY-023 ──────┼──► Waveshare RP2350-Plus ──► U
 
 - **Microcontrolador:** Waveshare RP2350-Plus, soldado por la cara trasera de la PCB.
 - **Firmware:** Arduino-Pico 6.3.2 (Arduino IDE 2.3.11) + librerías Adafruit ST7789 y GFX.
-- **Carcasa:** concha impresa en PLA/PETG (Bambu A1), pared de 2,4 mm; la PCB se atornilla a la tapa con 4 × M2 y la base cierra con 6 clips.
+- **Carcasa:** concha impresa en PLA/PETG (Bambu A1), pared de 2,4 mm; la PCB queda apretada entre tapa y base, y la base cierra con 6 clips + 2 tornillos M3×10.
+
+## Armado
+
+Tornillos: **4 × M2,5×6** (joystick) y **2 × M3×10** cabeza allen o lenteja (cierre). Nada más.
+
+1. Tapa boca abajo: capuchones, botón MENU y perilla.
+2. Joystick KY-023 a las 4 torres de la tapa con los M2,5×6.
+3. Separadores de 12,5 mm en H5–H8 de la PCB y la pantalla enchufada en J4.
+4. PCB sobre la tapa: los 2 pasadores impresos entran en los agujeros de las esquinas.
+5. Base encima (los pasadores de los grips guían), presionar hasta el clic de los clips.
+6. 2 tornillos M3×10 desde abajo en las esquinas.
 
 ## Referencias
 
