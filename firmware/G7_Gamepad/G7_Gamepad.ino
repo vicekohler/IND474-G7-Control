@@ -1,5 +1,5 @@
 // =====================================================================================
-// G7 - Control proyecto 2 - FIRMWARE DEL CONTROL (gamepad USB)  v1.2  (PCB D4.4) - 16/11/2026
+// G7 - Control proyecto 2 - FIRMWARE DEL CONTROL (gamepad USB)  v1.3  (PCB D4.4) - 06/12/2026
 // Placa: Waveshare RP2350 Plus - Arduino-Pico 6.3.2 (Earle Philhower)
 // Librerias: Adafruit ST7735 and ST7789, Adafruit GFX (pantalla). Joystick y Keyboard vienen con el nucleo.
 //
@@ -10,6 +10,8 @@
 //   Cambiar de modo: mantener MENU + B durante 1,5 s. El modo se recuerda al desenchufar.
 // - Recalibrar el centro del stick: soltar el stick y mantener MENU + A 1,5 s (provisorio; antes MENU + clic del stick).
 // - Monitor Serie (115200): estado cada 250 ms para diagnostico.
+// - v1.3: stick montado girado 180 grados en la carcasa -> X e Y invertidos; clic del stick (JOY)
+//   desactivado (cable suelto) y quitado de la pantalla.
 // =====================================================================================
 #include <Joystick.h>
 #include <Keyboard.h>
@@ -28,8 +30,9 @@ const int TFT_SCK = 18, TFT_MOSI = 19, TFT_DC = 20, TFT_RST = 21;
 
 // ---------------- Ajustes del stick ----------------
 const bool INTERCAMBIAR_XY = false;  // ajustar segun como quede montado el KY-023
-const bool INVERTIR_X = false;
-const bool INVERTIR_Y = false;
+const bool INVERTIR_X = true;    // v1.3: KY-023 montado girado 180 grados
+const bool INVERTIR_Y = true;
+const bool USAR_JOY   = false;   // v1.3: clic del stick desactivado (no se usa)
 const int  ZONA_MUERTA = 160;        // cuentas ADC (~4 %); el ruido medido en reposo es +-30
 const int  ADC_MIN = 15, ADC_MAX = 4080;
 const int  UMBRAL_TECLA = 16000;     // en modo teclado, inclinacion para "apretar" una flecha (~50 %)
@@ -135,6 +138,7 @@ void loop() {
   tPrev = ms;
 
   leerBotones(ms);
+  if (!USAR_JOY) estable[B_JOY] = false;
   int rx = leerADC(PIN_X), ry = leerADC(PIN_Y);
   int16_t x = aEje(rx, centroX), y = aEje(ry, centroY);
   if (INTERCAMBIAR_XY) { int16_t t = x; x = y; y = t; }
@@ -231,7 +235,7 @@ void dibujarFondo() {
   tft.setCursor(10, 10);
   tft.print(modo == MODO_GAMEPAD ? "G7  GAMEPAD" : "G7  TECLADO");
   tft.drawRect(CAJA_X, CAJA_Y, CAJA_L, CAJA_L, ST77XX_WHITE);
-  for (int i = 0; i < NB; i++) dibujarBoton(i, estBtn[i]);
+  for (int i = 0; i < NB; i++) if (USAR_JOY || i != B_JOY) dibujarBoton(i, estBtn[i]);
   tft.setTextSize(1); tft.setTextColor(GRIS);
   tft.setCursor(82, 168); tft.print("MENU+B");
   tft.setCursor(82, 178); tft.print("= modo");
@@ -262,7 +266,7 @@ void setup1() {
 void loop1() {
   static uint32_t tTexto = 0;
   if (pantallaRedibujar) { pantallaRedibujar = false; dibujarFondo(); }
-  for (int i = 0; i < NB; i++) if (estBtn[i] != dibujado[i]) dibujarBoton(i, estBtn[i]);
+  for (int i = 0; i < NB; i++) if ((USAR_JOY || i != B_JOY) && estBtn[i] != dibujado[i]) dibujarBoton(i, estBtn[i]);
   dibujarPunto();
   if (millis() - tTexto > 200) {
     tTexto = millis();
