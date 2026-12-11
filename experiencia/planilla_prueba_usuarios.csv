@@ -1,6 +1,6 @@
-participante,fecha,edad,largo_mano_mm,T1_errores_boton,T1_solto_grips(si/no),T2_tiempo_s,T2_lo_logro(si/no),T2_miro_pantalla(si/no),T3_tiempo_s,T3_lo_logro(si/no),alcanza_todo_sin_soltar(si/no),lo_mas_incomodo,cambiaria,observaciones,video_o_foto
-P1,,,,,,,,,,,,,,,
-P2,,,,,,,,,,,,,,,
-P3,,,,,,,,,,,,,,,
-P4,,,,,,,,,,,,,,,
-P5,,,,,,,,,,,,,,,
+participante,largo_mano_cm,T1_supertux_1min,T1_solto_grips(si/no),T2_cambio_modo_y_recalibracion,T2_tiempo_aprox_s,T3_dino_mejor_m,T3_intento,T3_meta_300m(si/no),observaciones
+P1,18,si,no,si,2,290,3,no,Dijo que siempre le ha ido mal en el juego del dinosaurio
+P2,20,si,no,si,2,521,2,si,
+P3,18,si,no,si,2,649,1,si,
+P4,20,si,no,si,2,764,3,si,
+P5,19,si,no,si,2,362,3,si,

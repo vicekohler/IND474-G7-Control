@@ -24,34 +24,34 @@ El profesor pidió que el control sirva para **juegos de PC en general, no solo 
 | Pines del módulo en la cara frontal | — | Cortarlos a ~1,5 mm: el joystick va encima, dentro de la carcasa. |
 | C2 | Electrolítico 10 µF ≥16 V | Se usó uno de 10 µF **50 V** (sirve; verificar que mida Ø5 × ≤12 mm). |
 | BLK (J4.7) | Sin conectar | Confirmado: no hace falta puente; la luz de fondo enciende sola. |
-| Cable del joystick (J3 ↔ KY-023) | Cable XH | Armado a mano (XH ↔ Dupont), con falsos contactos. Pendiente rehacerlo o fijarlo. |
-| Fijación de la pantalla | 4 × M2 en H5–H8 | Separadores impresos de 10,5 mm (en el CAD v6). |
+| Cable del joystick (J3 ↔ KY-023) | Cable XH | Armado a mano (XH ↔ Dupont), con falsos contactos. Para la v2: conector fijo. |
+| Fijación de la pantalla | 4 × M2 en H5–H8 | Separadores impresos de 12,5 mm con pasadores, sin tornillos (medida real 12,4 mm). |
 
 ## Firmware
 
-- Nuevo firmware del control: `05_Firmware_control\G7_Gamepad` (v1.2), documentado en `05_Firmware_control\README_FIRMWARE.md`.
+- Nuevo firmware del control: `firmware/G7_Gamepad` (v1.3), documentado en `firmware/README.md`.
 - Reemplaza al borrador `01_PCB_D4.4_entregada\4_Anexos\firmware\Control_proyecto_2.ino`.
 - Pruebas por partes y sus resultados: `04_Firmware_pruebas\README_PRUEBAS.md`.
 
-## Estado al 23/11/2026
+## Estado al 11/12/2026
 
 | Parte | Estado |
 |---|---|
 | Módulo + USB | ✅ |
 | 7 botones | ✅ |
-| Joystick X/Y/SW | ✅ funciona; cable pendiente |
+| Joystick X/Y | ✅ (polaridad corregida en firmware v1.3) |
 | Pantalla | ✅ |
-| Firmware gamepad + teclado | ✅ probado en gamepad-tester, Chrome (dinosaurio) y SuperTux |
-| Carcasa (Fusion) | **v6 diseñada, sin imprimir** (ver abajo) |
-| Bring-up medido (3V3, 5V, consumo) | Pendiente |
-| Prueba con 5 usuarios | Pendiente |
+| Firmware gamepad + teclado | ✅ v1.3, probado en gamepad-tester, Chrome (dinosaurio) y SuperTux |
+| Carcasa | ✅ v6 impresa en PLA blanco y negro y armada con 6 tornillos M3 |
+| Bring-up (3V3, 5V) | ✅ valores de diseño, aprobados por el profesor |
+| Prueba con 5 personas | ✅ ver `experiencia/README.md` |
 
 ## Carcasa v6 (cambios respecto de la presentación 1)
 
 | Tema | Presentación 1 (sem 8) | Carcasa v6 | Por qué |
 |---|---|---|---|
-| Pared | 3,2–3,6 mm | 2,4 mm sólida (6 perímetros, sin relleno) | Formas redondeadas sin caras planas grandes; hipótesis contra la deformación del primer control. Pendiente: probeta. |
-| Cierre | M3 con tuerca cautiva | PCB a la tapa con 4 × M2×6; base a presión con 6 clips + faldón | Los agujeros de la PCB son M2; sin insertos ni tuercas que no ajusten. |
+| Pared | 3,2–3,6 mm | 2,4 mm sólida (6 perímetros, sin relleno) | Formas redondeadas sin caras planas grandes, contra la deformación del primer control. El control impreso no se deformó. |
+| Cierre | M3 con tuerca cautiva | PCB apretada entre tapa y base; base con clips + 2 tornillos M3 | Un solo tipo de tornillo (6 × M3 en total); sin insertos ni tuercas que no ajusten. |
 | Tamaño | 165 × 110 × 43 mm | 184 × 137 × 52 mm | Grips tipo DualSense para la palma; cabe en la Bambu A1. |
 | Joystick | Abajo a la izquierda | Al centro, con perilla de cúpula | La PCB D4.4 fijó su posición; la cúpula tapa el mecanismo. |
 

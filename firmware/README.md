@@ -1,6 +1,6 @@
-# Firmware del Control G7 (v1.2)
+# Firmware del Control G7 (v1.3)
 
-**Grupo 7 (G7) · IND474 Desarrollo de Productos Físicos · PCB D4.4 · 16/11/2026**
+**Grupo 7 (G7) · IND474 Desarrollo de Productos Físicos · PCB D4.4 · v1.3 del 06/12/2026**
 
 Firmware definitivo del control. Reemplaza al borrador `Control_proyecto_2.ino` que iba en `01_PCB_D4.4_entregada\4_Anexos\firmware`, que nunca se probó en la placa y arrancaba con el USB desactivado hasta recibir una "h" por el Monitor Serie.
 
@@ -24,16 +24,15 @@ Archivo: `G7_Gamepad\G7_Gamepad.ino`
 | A | GP6 | Botón 1 | Z |
 | B | GP7 | Botón 2 | X |
 | MENU | GP8 | Botón 8 (Start) | Enter |
-| Clic del stick (JOY_SW) | GP9 | Botón 9 (L3) | Espacio |
 
-La numeración de botones coincide con la de un control de Xbox en modo genérico (A = 1, B = 2, Start = 8, L3 = 9). Los juegos y Steam la interpretan de forma natural.
+La numeración de botones coincide con la de un control de Xbox en modo genérico (A = 1, B = 2, Start = 8). Los juegos y Steam la interpretan de forma natural.
 
 ## Atajos
 
 | Atajo | Mantener | Acción |
 |---|---|---|
 | **MENU + B** | 1,5 s | Cambia entre GAMEPAD y TECLADO. El modo se guarda en memoria y se mantiene al desenchufar. |
-| **MENU + A** | 1,5 s, con el stick suelto | Recalibra el centro del stick. La pantalla muestra "CENTRO OK". (Provisorio: se pensó como MENU + clic del stick; se cambió mientras el cable del joystick tenga falsos contactos.) |
+| **MENU + A** | 1,5 s, con el stick suelto | Recalibra el centro del stick. La pantalla muestra "CENTRO OK". |
 
 El centro del stick también se calibra solo cada vez que se enchufa el USB, por lo que hay que enchufar con el stick suelto.
 
@@ -43,7 +42,8 @@ El centro del stick también se calibra solo cada vez que se enchufa el USB, por
 |---|---|---|
 | `BLOQUEO_MS` (antirrebote) | 20 ms; MENU 40 ms; JOY 30 ms | MENU rebotó hasta 31,7 ms al soltarlo (prueba 4). El cambio se acepta al instante y se ignoran los rebotes siguientes, así que no agrega retraso. |
 | `ZONA_MUERTA` | 160 cuentas (~4 %) | El ruido medido en reposo es ±30 cuentas. |
-| `INTERCAMBIAR_XY`, `INVERTIR_X`, `INVERTIR_Y` | false | Calibrado el 16/11: arriba = Y negativo, derecha = X positivo, con el KY-023 orientado con su conector hacia J3. |
+| `INTERCAMBIAR_XY` | false | Calibrado el 16/11 con el KY-023 orientado con su conector hacia J3. |
+| `INVERTIR_X`, `INVERTIR_Y` | true (v1.3) | En la carcasa el KY-023 quedó montado girado 180°, así que se invierten los dos ejes por firmware. |
 | `UMBRAL_TECLA` | 16000 (~50 %) | Inclinación del stick que equivale a apretar una flecha en modo teclado. |
 | Pantalla | `setRotation(1)` | Texto horizontal con la placa en su posición de uso. |
 
@@ -95,9 +95,7 @@ Puede aparecer un aviso de PowerShell sobre `Microsoft.PowerShell_profile.ps1`. 
 ## Limitaciones y pendientes
 
 - **Gamepad genérico (DirectInput/HID), no control de Xbox.** Los juegos no lo traen en su lista de controles conocidos, así que la primera vez hay que asignar los botones en el juego (pasó en SuperTux). En Steam, "Compatibilidad con mandos genéricos" lo convierte en un control de Xbox. Para juegos que solo aceptan Xbox fuera de Steam: modo TECLADO. Que se presente como control de Xbox (XInput) requiere otro firmware, fuera de Arduino. Queda como mejora futura.
-- **Cable del joystick:** el cable XH armado a mano tiene falsos contactos (VRy, GND y 3V3). Síntomas: los dos ejes saltan juntos, o el centro de Y se corre (se vio Y = 1558 en reposo). Arreglo previsto para el viernes 20/11. Después:
-  1. repetir la lectura del stick;
-  2. decidir si la recalibración vuelve a MENU + clic del stick.
+- **Cable del joystick:** el cable XH armado a mano tiene falsos contactos (VRy, GND y 3V3). Síntomas: los dos ejes saltan juntos, o el centro de Y se corre (se vio Y = 1558 en reposo). Para una versión 2: conector fijo en vez de cables Dupont.
 - **Con el joystick desconectado,** GP26/GP27 quedan al aire y leen valores al azar (por ejemplo 3120/2355). Es normal. Conectar el joystick siempre con el USB desenchufado, o recalibrar con MENU + A.
 
 ## Historial
@@ -107,3 +105,4 @@ Puede aparecer un aviso de PowerShell sobre `Microsoft.PowerShell_profile.ps1`. 
 | 1.0 | 16/11/2026 | Gamepad + teclado, antirrebote, zona muerta, calibración al enchufar, pantalla en el núcleo 1 |
 | 1.1 | 16/11/2026 | Recalibración con MENU + JOY; textos de ayuda en pantalla; nombre USB "Control G7" |
 | 1.2 | 16/11/2026 | Recalibración pasa a MENU + A; en modo teclado MENU + A no envía Enter |
+| 1.3 | 06/12/2026 | Ejes X e Y invertidos: el KY-023 quedó montado girado 180° en la carcasa |
