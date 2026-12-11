@@ -36,7 +36,7 @@ Control G7 es un gamepad USB que el PC reconoce sin drivers. Tiene cruceta, A, B
 
 | Carpeta | Contenido |
 |---|---|
-| [`hardware/`](hardware) | KiCad, Gerber, BOM, planos, DRC/ERC, cambios desde la D4.4 y bring-up |
+| [`hardware/`](hardware) | KiCad, Gerber, BOM, [presupuesto](hardware/bom/PRESUPUESTO.md), planos, DRC/ERC, cambios desde la D4.4 y bring-up |
 | [`firmware/`](firmware) | Firmware `G7_Gamepad` v1.3 y las 4 pruebas por partes con sus lecturas |
 | [`cad/`](cad) | Fusion 360 (`.f3d`), STEP del ensamble, STL para imprimir, renders, scripts y modelos de componentes |
 | [`experiencia/`](experiencia) | Perfil de usuario, prueba con 5 personas (tareas, planilla, resultados y hallazgos) |
