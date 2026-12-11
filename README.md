@@ -7,18 +7,15 @@ Fernando Guaita · Guillermo Hidalgo · Vicente Kohler · Eduardo Rojas
 
 Control G7 es un gamepad USB que el PC reconoce sin drivers. Tiene cruceta, A, B, MENU, un joystick analógico y una pantalla de 1,3" que muestra el modo y las confirmaciones. Funciona como **gamepad HID** (juegos de PC en general) o como **teclado** (juegos que solo aceptan teclado).
 
-## Estado (23/11/2026)
+## Estado (11/12/2026, presentación final)
 
 | Parte | Estado |
 |---|---|
 | PCB D4.4 fabricada y soldada | ✅ |
-| Firmware v1.2 (gamepad + teclado, pantalla, recalibración) | ✅ probado en gamepad-tester, SuperTux y el dinosaurio de Chrome |
-| Carcasa v6 (Fusion 360) | ✅ diseñada · ⏳ sin imprimir |
-| Bring-up medido (3V3, 5V, consumo) | ⏳ pendiente — ver [hardware/bring-up](hardware/bring-up/README.md) |
-| Probeta de holguras y muestras CMF | ⏳ pendiente |
-| Prueba con 5 usuarios | ⏳ pendiente — ver [experiencia](experiencia/README.md) |
-
-Lo pendiente se marca así a propósito: no publicamos resultados que todavía no medimos.
+| Firmware v1.3 (gamepad + teclado, pantalla, recalibración, stick invertido) | ✅ probado en gamepad-tester, SuperTux y el dinosaurio de Chrome |
+| Carcasa v6 | ✅ impresa en PLA blanco y negro (15 piezas) y armada con 6 tornillos M3 |
+| Bring-up (3V3, 5V, joystick) | ✅ valores de diseño de la PCB D4.4, aprobados por el profesor — ver [hardware/bring-up](hardware/bring-up/README.md) |
+| Prueba con 5 personas | ✅ 5/5 en SuperTux y cambio de modo, 4/5 pasaron 300 m en el Dino — ver [experiencia](experiencia/README.md) |
 
 ## Cómo usarlo
 
@@ -34,17 +31,16 @@ Lo pendiente se marca así a propósito: no publicamos resultados que todavía n
 | Cruceta | Hat (con diagonales) | Flechas |
 | A / B | Botón 1 / 2 | Z / X |
 | MENU | Botón 8 (Start) | Enter |
-| Clic del stick | Botón 9 (L3) | Espacio |
 
 ## Estructura del repositorio
 
 | Carpeta | Contenido |
 |---|---|
 | [`hardware/`](hardware) | KiCad, Gerber, BOM, planos, DRC/ERC, cambios desde la D4.4 y bring-up |
-| [`firmware/`](firmware) | Firmware `G7_Gamepad` v1.2 y las 4 pruebas por partes con sus lecturas |
+| [`firmware/`](firmware) | Firmware `G7_Gamepad` v1.3 y las 4 pruebas por partes con sus lecturas |
 | [`cad/`](cad) | Fusion 360 (`.f3d`), STEP del ensamble, STL para imprimir, renders, scripts y modelos de componentes |
-| [`experiencia/`](experiencia) | Perfil de usuario, protocolo de la prueba con 5 personas, planilla y resultados |
-| [`docs/`](docs) | Presentación (PDF), resumen de la carcasa y diagramas |
+| [`experiencia/`](experiencia) | Perfil de usuario, prueba con 5 personas (tareas, planilla, resultados y hallazgos) |
+| [`docs/`](docs) | Presentación final (PDF), resumen de la carcasa y diagramas |
 | [`DECISIONES.md`](DECISIONES.md) | Decisiones de diseño y por qué cambiaron desde la propuesta |
 
 ## Arquitectura
@@ -58,19 +54,19 @@ Joystick KY-023 ──────┼──► Waveshare RP2350-Plus ──► U
 
 - **Microcontrolador:** Waveshare RP2350-Plus, soldado por la cara trasera de la PCB.
 - **Firmware:** Arduino-Pico 6.3.2 (Arduino IDE 2.3.11) + librerías Adafruit ST7789 y GFX.
-- **Carcasa:** concha impresa en PLA/PETG (Bambu A1), pared de 2,4 mm; la PCB queda apretada entre tapa y base, y la base cierra con 6 clips + 2 tornillos M3×10.
+- **Carcasa:** concha impresa en PLA blanco y negro (Bambu A1), pared de 2,4 mm; la PCB queda apretada entre tapa y base, y la base cierra con clips + 2 tornillos M3.
 
 ## Armado
 
-Tornillos: **4 × M2,5×6** (joystick) y **2 × M3×10** cabeza allen o lenteja (cierre). Nada más.
+Tornillos: **6 × M3** en total: 4 para el joystick y 2 para el cierre. Nada más.
 
 1. Anillo del joystick en su ranura de la tapa (a presión, con una gota de pegamento instantáneo). Tapa boca abajo: capuchones, botón MENU y perilla.
-2. Joystick KY-023 a las 4 torres de la tapa con los M2,5×6.
+2. Joystick KY-023 a las 4 torres de la tapa con 4 tornillos M3.
 3. Separadores de 12,5 mm en H5–H8 de la PCB y la pantalla enchufada en J4.
 4. Cable del joystick: conectar en J3 y guardar lo que sobra en el grip derecho, pasándolo bajo las 2 abrazaderas.
 5. PCB sobre la tapa: los 2 pasadores impresos entran en los agujeros de las esquinas.
 6. Base encima (los pasadores de los grips guían), presionar hasta el clic de los clips.
-7. 2 tornillos M3×10 desde abajo en las esquinas.
+7. 2 tornillos M3 desde abajo en las esquinas.
 
 ## Referencias
 
